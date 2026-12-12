@@ -15,7 +15,7 @@ namespace Osmium\Services\GoogleAnalytics\Models;
  */
 class GoogleAnalyticsConfig
 {
-    private static ?object $config = null;
+    private static ?\stdClass $config = null;
     private static string $configPath = 'app/config/services/google-analytics.json.php';
 
     /**
@@ -23,7 +23,7 @@ class GoogleAnalyticsConfig
      * missing, so installing this service stays inert until someone visits
      * its settings page and saves a GTM container ID.
      */
-    public static function get(): object
+    public static function get(): \stdClass
     {
         $configLoaded = self::$config !== null;
         if ($configLoaded) return self::$config;
@@ -36,7 +36,7 @@ class GoogleAnalyticsConfig
             return self::$config;
         }
 
-        $content = \file_get_contents($configFile);
+        $content = \file_get_contents($configFile) ?: '';
         $jsonStart = \strpos(haystack: $content, needle: '{');
 
         $noJsonFound = $jsonStart === false;
@@ -67,7 +67,7 @@ class GoogleAnalyticsConfig
         self::$config = null;
     }
 
-    private static function defaults(): object
+    private static function defaults(): \stdClass
     {
         return (object) [
             'enabled' => false,
